@@ -1,0 +1,1 @@
+// All JS is inline in index.html
