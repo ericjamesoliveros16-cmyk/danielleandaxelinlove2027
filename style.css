@@ -106,8 +106,8 @@ h2::after{content:'';display:block;width:60px;height:2px;background:var(--gold);
 .deadline{text-align:center;color:var(--gold);text-transform:uppercase;font-size:0.85rem;margin-bottom:25px}
 .form-group{margin-bottom:20px}
 .form-group label{display:block;text-transform:uppercase;font-size:0.8rem;margin-bottom:5px;letter-spacing:1px}
-.form-group input,.form-group select{width:100%;padding:12px;border:1px solid #ddd;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:1rem;box-sizing:border-box}
-.form-group input:focus,.form-group select:focus{border-color:var(--gold);outline:none}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:1rem;box-sizing:border-box}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);outline:none}
 .radio-choices{display:flex;flex-direction:column;gap:8px}
 .radio-label{text-transform:none;font-size:1rem}
 .submit-btn{width:100%;background:var(--gold);color:#fff;text-transform:uppercase;letter-spacing:2px;padding:14px;border:none;border-radius:4px;cursor:pointer;font-size:0.9rem;transition:opacity 0.3s}
@@ -190,3 +190,86 @@ body,body *{font-family:'Cormorant Garamond',serif!important;color:var(--silver-
 @media(prefers-reduced-motion:reduce){
   .video-hero-content,.hero-content-frame,.hero-tagline,.hero-content-frame h1{animation:none}
 }
+
+/* An invitation-inspired setting for the people sharing our day. */
+.entourage-hero{height:360px}
+.entourage-hero .section-hero-overlay{flex-direction:column;padding:24px;background:linear-gradient(rgba(35,34,32,0.48),rgba(35,34,32,0.6))}
+.entourage-hero-eyebrow,.entourage-hero-subtitle{font-size:0.85rem;letter-spacing:0.18em;text-align:center}
+.entourage-hero-eyebrow{text-transform:uppercase}
+.entourage-hero .section-hero-overlay h2{font-size:clamp(3rem,6vw,4.7rem);font-weight:400;line-height:1.1;margin:14px 0}
+.entourage-hero .section-hero-overlay h2::after{width:48px;height:1px;margin:20px auto 0;background:#e4d3b4}
+.entourage-hero-subtitle{font-size:1.1rem;font-style:italic;letter-spacing:0.04em}
+#entourage{background:linear-gradient(135deg,#ede9e0,#f8f6f1 45%,#eae6dd)}
+.entourage-paper{position:relative;width:min(900px,calc(100% - 40px));margin:60px auto 80px;padding:clamp(55px,8vw,95px) clamp(28px,8vw,95px);background:#fffdf9;box-shadow:0 16px 55px rgba(67,58,45,0.1);text-align:center}
+.entourage-paper::before,.entourage-paper::after{content:'';position:absolute;pointer-events:none;border:1px solid rgba(176,151,107,0.48)}
+.entourage-paper::before{inset:14px}
+.entourage-paper::after{inset:19px;border-color:rgba(176,151,107,0.18)}
+.entourage-intro,.entourage-group,.entourage-closing,.entourage-date{position:relative}
+.entourage-monogram{font-size:2.4rem;line-height:1;letter-spacing:0.12em;color:#9b805b!important}
+.entourage-monogram span,.entourage-closing span{font-style:italic;font-weight:300}
+.entourage-kicker,.entourage-date{margin-top:24px;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.25em;color:#8e7656!important}
+.entourage-intro h3{margin:12px 0 4px;font-size:clamp(2.4rem,5vw,3.7rem);font-weight:400;line-height:1.1;color:#48433c!important}
+.entourage-intro>p:last-child,.entourage-note{font-size:1.15rem;font-style:italic}
+.entourage-group{margin-top:58px}
+.entourage-group::before{content:'✦';display:block;margin-bottom:25px;font-size:0.7rem;color:#ae926b!important}
+.entourage-group h4{font-size:clamp(1.9rem,4vw,2.4rem);font-weight:400;line-height:1.15;color:#51493f!important}
+.entourage-group h5{margin-bottom:12px;font-size:0.78rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#927959!important}
+.entourage-group ul{list-style:none;padding:0}
+.entourage-group li{font-size:1.22rem;line-height:1.55}
+.entourage-note{margin-top:5px}
+.entourage-columns,.entourage-ceremony{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 28px;margin-top:30px}
+.entourage-ceremony{grid-template-columns:repeat(3,minmax(0,1fr))}
+.entourage-bearers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entourage-children{margin-top:42px}
+.entourage-closing{margin-top:65px;font-size:2rem;color:#9b805b!important}
+.entourage-date{margin-top:4px}
+.nav-header{border-bottom:1px solid rgba(176,151,107,0.22);background:rgba(253,251,247,0.96)}
+.content-card{border:1px solid rgba(176,151,107,0.22);border-radius:0;background:#fffdf9;box-shadow:0 12px 40px rgba(67,58,45,0.08)}
+@media(max-width:900px){
+  .entourage-ceremony{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px){
+  .entourage-hero{height:290px}
+  .entourage-paper{margin:30px auto 45px}
+  .entourage-group{margin-top:48px}
+}
+@media(max-width:650px){
+  .entourage-columns,.entourage-ceremony{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:520px){
+  .entourage-paper{width:calc(100% - 24px);padding:52px 25px}
+  .entourage-paper::before{inset:9px}
+  .entourage-paper::after{inset:13px}
+  .entourage-group li{font-size:1.08rem;line-height:1.5}
+  .entourage-group h5{font-size:0.7rem;letter-spacing:0.12em}
+}
+
+.event-details{position:relative;margin-top:45px;padding:48px 35px;background:#fff;border:1px solid #e8dfd1;text-align:center}
+.event-details::before{content:'';position:absolute;inset:7px;border:1px solid #f1eae0;pointer-events:none}
+.event-details-kicker,.palette-caption{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#957d60!important}
+.event-details h3{margin:4px 0 15px;font-size:clamp(2.2rem,5vw,3rem);font-weight:400;line-height:1.1;color:#51493f!important}
+.event-details-intro,.gift-guide>p:last-child{max-width:440px;margin:0 auto!important;font-size:1.15rem;line-height:1.55}
+.attire-sponsors{max-width:430px;margin:35px auto 0}
+.attire-sponsors h4{margin-bottom:15px;font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;color:#957d60!important}
+.attire-sponsors img{display:block;width:100%;height:auto}
+.attire-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.attire-labels p{margin:8px 0 0!important;font-size:1.05rem;line-height:1.3}
+.attire-labels span{display:block;margin-bottom:4px;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:#957d60!important}
+.attire-palette{display:flex;justify-content:center;gap:8px;margin:38px auto 12px}
+.attire-palette span{width:38px;height:53px;border-radius:22px 22px 0 0}
+.palette-sage{background:#617269}.palette-gray{background:#747674}.palette-rose{background:#ba999a}.palette-blush{background:#f8e1de}.palette-cream{background:#f1ebd4}
+.palette-caption{margin-bottom:0!important}
+.gift-guide{margin-top:42px;padding-top:35px;border-top:1px solid #e8dfd1}
+.gift-guide .event-details-kicker{margin-bottom:8px}
+@media(max-width:480px){
+  .event-details{margin-top:30px;padding:42px 18px}
+  .attire-labels{gap:8px}
+  .attire-labels p{font-size:0.98rem}
+  .attire-palette span{width:32px;height:46px}
+}
+
+.rsvp-confirmation-note{text-align:center;font-size:0.9rem;margin:15px 0 0!important}
+#rsvp-confirmation-container{text-align:center;padding:20px 0}
+#rsvp-confirmation-container #rsvp-status{display:block;margin-bottom:20px;font-size:1rem;color:var(--gold);font-weight:500;letter-spacing:1px}
+.submit-another-btn{background:var(--gold);color:#fff;border:none;padding:12px 30px;border-radius:4px;cursor:pointer;text-transform:uppercase;letter-spacing:2px;font-size:0.9rem;font-weight:600;transition:all 0.3s ease;max-width:400px;margin:0 auto}
+.submit-another-btn:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 4px 12px rgba(197,168,128,0.3)}
