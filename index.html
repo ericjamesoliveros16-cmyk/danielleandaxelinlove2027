@@ -3,69 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Wedding of Axel & Danielle</title>
+<title>The Wedding of Axel & Dhey</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.luxury-square{position:relative;overflow:hidden;cursor:pointer;width:100px;height:100px;border-radius:14px;border:1px solid #E8DCC8;box-shadow:0 4px 12px rgba(0,0,0,0.06);transition:all 0.4s cubic-bezier(0.25,1,0.5,1)}
-.luxury-square:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(197,168,128,0.25)}
-.sq-photo{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:filter 0.5s ease;z-index:0}
-.sq-reveal{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.5s ease;background:transparent;text-align:center;padding:8px;z-index:1}
-.sq-reveal span{font-family:'Cormorant Garamond',serif;font-size:0.62rem;text-transform:uppercase;letter-spacing:1.5px;color:#fff;line-height:1.4;text-shadow:0 1px 4px rgba(0,0,0,0.6)}
-.luxury-square.sq-revealed .sq-photo{filter:blur(5px)}
-.luxury-square.sq-revealed .sq-reveal{opacity:1}
-.sq-label{font-family:'Cormorant Garamond',serif;font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:#2C302E;text-align:center;margin-top:6px;transition:color 0.3s ease,font-weight 0.3s ease}
-.luxury-square.sq-revealed ~ .sq-label{color:#C5A880;font-weight:600}
-.sq-rsvp .sq-reveal span{color:#fff}
-.sq-event{border:1px solid #C5A880}.sq-rsvp{border-color:#B0976B}
-.luxury-menu{display:flex;flex-direction:column;align-items:center;max-width:420px;margin:25px auto 0}
-.luxury-top-row{display:flex;justify-content:center;gap:12px;padding:22px 20px;border:1px solid #C5A880;border-radius:12px;position:relative;background:rgba(253,251,247,0.6);box-shadow:0 2px 15px rgba(197,168,128,0.1)}
-.filigree{position:absolute;color:#C5A880;font-size:14px;line-height:1;background:#FAF9F6;padding:0 5px;z-index:2}
-.filigree-tl{top:-8px;left:12px}.filigree-tr{top:-8px;right:12px}.filigree-bl{bottom:-8px;left:12px}.filigree-br{bottom:-8px;right:12px}
-.luxury-bottom-row{display:flex;justify-content:center;gap:12px;margin-top:14px}
-.sq-wrap{display:flex;flex-direction:column;align-items:center;width:100px}
-@media(max-width:768px){.luxury-square{width:85px;height:85px}.sq-reveal span{font-size:0.55rem}.sq-wrap{width:85px}.sq-label{font-size:0.58rem}}
-@media(max-width:480px){.luxury-square{width:72px;height:72px}.sq-reveal span{font-size:0.48rem;letter-spacing:1px}.luxury-top-row{padding:16px 12px;gap:8px}.luxury-bottom-row{gap:8px}.sq-wrap{width:72px}.sq-label{font-size:0.52rem}}
+.luxury-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;max-width:500px;margin:30px auto 0}
+.luxury-square{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding:0;border:0;background:none;cursor:pointer;text-align:center;font-family:'Cormorant Garamond',serif}
+.luxury-square:last-child{grid-column:1 / -1;width:calc((100% - 18px)/2);justify-self:center}
+.sq-image-frame{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;padding:5px;border:1px solid #b99a67;border-radius:20px;background:#fffdf9;box-shadow:0 8px 24px rgba(109,80,48,.15);transition:box-shadow .3s ease,transform .3s ease}
+.sq-image-frame::before,.sq-image-frame::after{content:'';position:absolute;z-index:1;width:32%;height:38%;background:var(--stationery-spray) center / contain no-repeat;pointer-events:none}
+.sq-image-frame::before{top:3px;right:3px;transform:rotate(180deg)}
+.sq-image-frame::after{bottom:3px;left:3px}
+.sq-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px}
+.luxury-square[data-target="entourage"] .sq-photo{object-position:85% center}
+.luxury-square[data-target="rsvp"] .sq-photo{object-fit:contain;background:#fff}
+.luxury-square:hover .sq-image-frame{transform:translateY(-4px);box-shadow:0 12px 28px rgba(109,80,48,.25)}
+.luxury-square:focus-visible{outline:2px solid #8b6a36;outline-offset:6px}
+.sq-label{display:block}
+.sq-label{margin-top:10px;font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.15;color:#5d492f;letter-spacing:.03em}
+.luxury-square.is-wobbling .sq-image-frame{animation:card-wobble .45s ease both}
+@keyframes card-wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-2deg)}}
+@media(max-width:480px){.luxury-menu{gap:22px 14px}.luxury-square:last-child{width:calc((100% - 14px)/2)}}
+@media(prefers-reduced-motion:reduce){.luxury-square.is-wobbling .sq-image-frame{animation:none}.sq-image-frame{transition:none}}
 </style>
 </head>
 <body>
-<div class="entrance-screen" id="entranceScreen"><div class="entrance-bg"></div><div class="entrance-content"><p class="entrance-names">Axl &amp; Danielle</p><div class="entrance-divider"></div><p class="entrance-subtitle">are getting married</p><button class="enter-btn" id="enterBtn">Enter</button></div></div>
+<div class="entrance-screen" id="entranceScreen">
+  <div class="entrance-bg"></div>
+  <div class="entrance-petals" aria-hidden="true">
+    <span style="--x:7%;--delay:-2s;--duration:13s"></span><span style="--x:18%;--delay:-9s;--duration:16s"></span><span style="--x:31%;--delay:-5s;--duration:14s"></span><span style="--x:43%;--delay:-12s;--duration:18s"></span><span style="--x:57%;--delay:-7s;--duration:15s"></span><span style="--x:69%;--delay:-3s;--duration:17s"></span><span style="--x:81%;--delay:-11s;--duration:14s"></span><span style="--x:93%;--delay:-6s;--duration:16s"></span>
+  </div>
+  <div class="entrance-card">
+    <div class="entrance-portrait" role="img" aria-label="Portraits of Axl and Dhey together">
+      <img src="assets/intro-aae_5760.webp" alt="">
+      <img src="assets/intro-aae_5766.webp" alt="">
+      <img src="assets/intro-aae_5416.webp" alt="">
+    </div>
+    <div class="entrance-content"><p class="entrance-eyebrow">Together with love</p><p class="entrance-names">Axl <span>&amp;</span> Dhey</p><div class="entrance-divider"></div><p class="entrance-subtitle">are getting married</p><button class="enter-btn" id="enterBtn">Enter</button></div>
+  </div>
+</div>
+<div class="entrance-petals site-petals" aria-hidden="true">
+  <span style="--x:4%;--y:14%;--delay:-1s;--duration:14s"></span><span style="--x:11%;--y:40%;--delay:-8s;--duration:16s"></span><span style="--x:18%;--y:76%;--delay:-4s;--duration:13s"></span><span style="--x:25%;--y:26%;--delay:-11s;--duration:17s"></span>
+  <span style="--x:32%;--y:62%;--delay:-6s;--duration:15s"></span><span style="--x:39%;--y:9%;--delay:-13s;--duration:18s"></span><span style="--x:46%;--y:48%;--delay:-3s;--duration:14s"></span><span style="--x:53%;--y:83%;--delay:-10s;--duration:16s"></span>
+  <span style="--x:60%;--y:20%;--delay:-7s;--duration:15s"></span><span style="--x:67%;--y:57%;--delay:-14s;--duration:17s"></span><span style="--x:73%;--y:88%;--delay:-2s;--duration:13s"></span><span style="--x:79%;--y:32%;--delay:-9s;--duration:16s"></span>
+  <span style="--x:85%;--y:69%;--delay:-5s;--duration:14s"></span><span style="--x:91%;--y:12%;--delay:-12s;--duration:17s"></span><span style="--x:96%;--y:51%;--delay:-7s;--duration:16s"></span><span style="--x:98%;--y:80%;--delay:-15s;--duration:18s"></span>
+</div>
 <audio id="bgMusic" loop preload="auto" onplay="if(this.currentTime<31)this.currentTime=31"><source src="https://base44.app/api/apps/6abba06ee4ffd152b5d390e5/files/mp/public/6abba06ee4ffd152b5d390e5/6f74fc0d7_KayTagalKitangHinintay-Spongecola_PianoCoverbyGerardChuad5Zv_PLMP3g.mp3" type="audio/mpeg"></audio>
 <button class="music-toggle" id="musicToggle" aria-label="Toggle music"><span class="music-icon" id="musicIcon">&#9835;</span></button>
-<header class="nav-header"><div class="logo-group" id="logoHome"><img class="nav-photo" src="unnamed.jpg" alt="Axel & Danielle monogram"><span class="logo">Axl &amp; Danielle</span></div><nav class="nav-links"><a data-target="landing">Home</a><a data-target="story">Our Story</a><a data-target="entourage">Entourage</a><a data-target="gallery">Gallery</a><a data-target="event">Events</a><a data-target="rsvp">RSVP</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button></header>
+<header class="nav-header"><div class="logo-group" id="logoHome"><img class="nav-photo" src="assets/wedding-monogram.png" alt="Axl &amp; Dhey monogram"><span class="logo">Axl &amp; Dhey</span></div><nav class="nav-links"><a data-target="landing">Home</a><a data-target="story">Our Story</a><a data-target="entourage">Entourage</a><a data-target="gallery">Gallery</a><a data-target="event">Events</a><a data-target="rsvp">RSVP</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button></header>
 <div class="mobile-menu" id="mobileMenu"><a data-target="landing">Home</a><a data-target="story">Our Story</a><a data-target="entourage">Entourage</a><a data-target="gallery">Gallery</a><a data-target="event">Events</a><a data-target="rsvp">RSVP</a></div>
 <div class="menu-overlay" id="menuOverlay"></div>
 <main id="landing" class="page active-page">
-<section class="video-hero"><video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80"><source src="https://videos.pexels.com/video-files/2252530/2252530-uhd_2560_1440_24fps.mp4" type="video/mp4"><source src="https://videos.pexels.com/video-files/3129957/3129957-hd_1920_1080_30fps.mp4" type="video/mp4"></video><div class="glitter-field"><span class="glitter" style="--x:5%;--d:0s;--dur:4s"></span><span class="glitter" style="--x:12%;--d:0.8s;--dur:5s"></span><span class="glitter" style="--x:20%;--d:1.5s;--dur:3.5s"></span><span class="glitter" style="--x:28%;--d:0.3s;--dur:6s"></span><span class="glitter" style="--x:35%;--d:2s;--dur:4.5s"></span><span class="glitter" style="--x:42%;--d:1.2s;--dur:5.5s"></span><span class="glitter" style="--x:50%;--d:0.6s;--dur:4s"></span><span class="glitter" style="--x:58%;--d:2.5s;--dur:3.8s"></span><span class="glitter" style="--x:65%;--d:1.8s;--dur:5s"></span><span class="glitter" style="--x:72%;--d:0.4s;--dur:4.2s"></span></div><div class="video-hero-overlay"><div class="video-hero-content"><p class="video-hero-names">Axl &amp; Danielle</p><div class="video-hero-divider"></div><p class="video-hero-date">February 21, 2027</p><p class="video-hero-loc">Barasoain Church (Our Lady of Mount Carmel Parish)</p></div><div class="scroll-indicator" onclick="document.querySelector('.hero-split').scrollIntoView({behavior:'smooth'})"><span></span><p>Scroll</p></div></div></section>
-<section class="hero-split"><div class="hero-image-side" style="background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80') no-repeat center center/cover;"></div><div class="hero-text-side"><div class="hero-content-frame"><p class="hero-tagline">Save The Date</p><h1>Axl &amp; Danielle</h1>
+<section class="video-hero">
+  <img class="home-hero-photo" src="assets/AAE_6134.jpg" alt="Axl and Dhey together">
+  <div class="video-hero-overlay"><div class="video-hero-content"><h1 class="video-hero-names">Axl &amp; Dhey</h1><div class="video-hero-divider"></div><p class="video-hero-date">February 21, 2027</p><p class="video-hero-loc">Barasoain Church (Our Lady of Mount Carmel Parish)</p></div><button type="button" class="scroll-indicator" onclick="document.querySelector('.hero-split').scrollIntoView({behavior:'smooth'})"><span class="scroll-label">Scroll to discover</span><span class="scroll-icon" aria-hidden="true"></span></button></div>
+</section>
+<section class="hero-split"><div class="hero-text-side"><div class="hero-content-frame"><p class="hero-tagline">Save The Date</p>
 <div class="countdown-widget" id="countdown">
 <div class="leaves leaves-tl"></div>
 <div class="leaves leaves-tr"></div>
-<div class="countdown-panel" style="background-image:url('https://images.unsplash.com/photo-1525772764200-be829a350797?w=400&q=80')"><div class="flip-tile"><span class="flip-num" id="days">00</span></div><p class="flip-label">Days</p></div>
-<div class="countdown-panel" style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&q=80')"><div class="flip-tile"><span class="flip-num" id="hours">00</span></div><p class="flip-label">Hours</p></div>
-<div class="countdown-panel" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&q=80')"><div class="flip-tile"><span class="flip-num" id="minutes">00</span></div><p class="flip-label">Minutes</p></div>
-<div class="countdown-panel" style="background-image:url('https://images.unsplash.com/photo-1606800052052-a08af0141891?w=400&q=80')"><div class="flip-tile"><span class="flip-num" id="seconds">00</span></div><p class="flip-label">Seconds</p></div>
+<div class="countdown-panel"><div class="flip-tile"><span class="flip-num" id="days">00</span></div><p class="flip-label">Days</p></div>
+<div class="countdown-panel"><div class="flip-tile"><span class="flip-num" id="hours">00</span></div><p class="flip-label">Hours</p></div>
+<div class="countdown-panel"><div class="flip-tile"><span class="flip-num" id="minutes">00</span></div><p class="flip-label">Minutes</p></div>
+<div class="countdown-panel"><div class="flip-tile"><span class="flip-num" id="seconds">00</span></div><p class="flip-label">Seconds</p></div>
 </div>
 <div class="luxury-menu">
-<div class="luxury-top-row"><span class="filigree filigree-tl">&#10086;</span><span class="filigree filigree-tr">&#10086;</span><span class="filigree filigree-bl">&#10086;</span><span class="filigree filigree-br">&#10086;</span>
-<div class="sq-wrap"><div class="luxury-square" data-target="story"><img class="sq-photo" src="https://images.unsplash.com/photo-1606800052052-a08af0141891?w=300&q=80" alt="Our Story"><div class="sq-reveal"><span>Click to see</span></div></div><p class="sq-label">Our Story</p></div>
-<div class="sq-wrap"><div class="luxury-square" data-target="entourage"><img class="sq-photo" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=300&q=80" alt="Entourage"><div class="sq-reveal"><span>Click to see</span></div></div><p class="sq-label">Entourage</p></div>
-<div class="sq-wrap"><div class="luxury-square" data-target="gallery"><img class="sq-photo" src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=300&q=80" alt="Gallery"><div class="sq-reveal"><span>Click to see</span></div></div><p class="sq-label">Gallery</p></div>
-</div>
-<div class="luxury-bottom-row">
-<div class="sq-wrap"><div class="luxury-square sq-event" data-target="event"><img class="sq-photo" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&q=80" alt="Ceremony & Reception"><div class="sq-reveal"><span>Click to see</span></div></div><p class="sq-label">Ceremony &amp; Reception</p></div>
-<div class="sq-wrap"><div class="luxury-square sq-rsvp" data-target="rsvp"><img class="sq-photo" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=300&q=80" alt="RSVP"><div class="sq-reveal"><span>Click to see</span></div></div><p class="sq-label">RSVP</p></div>
-</div>
+<button type="button" class="luxury-square" data-target="story" aria-label="Click to see Our Story"><span class="sq-image-frame"><img class="sq-photo" src="assets/AAE_5856.jpg" alt=""></span><span class="sq-label">Our Story</span></button>
+<button type="button" class="luxury-square" data-target="entourage" aria-label="Click to see Entourage"><span class="sq-image-frame"><img class="sq-photo" src="assets/AAE_6221.jpg" alt=""></span><span class="sq-label">Entourage</span></button>
+<button type="button" class="luxury-square" data-target="gallery" aria-label="Click to see Gallery"><span class="sq-image-frame"><img class="sq-photo" src="assets/AAE_5416.jpg" alt=""></span><span class="sq-label">Gallery</span></button>
+<button type="button" class="luxury-square" data-target="event" aria-label="Click to see Ceremony and Reception"><span class="sq-image-frame"><img class="sq-photo" src="assets/Barasoain_Church_2023.jpg" alt=""></span><span class="sq-label">Ceremony &amp; Reception</span></button>
+<button type="button" class="luxury-square" data-target="rsvp" aria-label="Click to see RSVP"><span class="sq-image-frame"><img class="sq-photo" src="assets/Moody-Forest-Wedding-RSVP-black-version-580x386.jpg" alt=""></span><span class="sq-label">RSVP</span></button>
 </div>
 </div></div></section>
 </main>
-<section id="story" class="page"><div class="section-hero" style="background: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80') no-repeat center center/cover;"><div class="section-hero-overlay"><h2>Our Story</h2></div></div><div class="content-card"><div class="story-photo"><img src="https://images.unsplash.com/photo-1606800052052-a08af0141891?w=800&q=80" alt="Axel & Danielle"></div><p class="quote">"It started over a shared cup of coffee..."</p><p>From a chance encounter to a beautiful journey spanning several years, we discovered a love that balances, completes, and inspires us daily.</p><p>We have traveled together, dreamed together, and now we cannot wait to vow a lifetime of support, friendship, and deep affection before our closest family and friends.</p></div></section>
+<section id="story" class="page"><div class="section-hero"><div class="section-hero-overlay"><h2>Our Story</h2></div></div><div class="content-card"><p class="quote">"It started over a shared cup of coffee..."</p><p>From a chance encounter to a beautiful journey spanning several years, we discovered a love that balances, completes, and inspires us daily.</p><p>We have traveled together, dreamed together, and now we cannot wait to vow a lifetime of support, friendship, and deep affection before our closest family and friends.</p></div></section>
 <section id="entourage" class="page">
-  <div class="section-hero entourage-hero" style="background: url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1200&q=80') no-repeat center center/cover;">
+  <div class="section-hero entourage-hero">
     <div class="section-hero-overlay">
-      <p class="entourage-hero-eyebrow">Together with our loved ones</p>
       <h2>Our Entourage</h2>
-      <p class="entourage-hero-subtitle">The cherished people standing by our side</p>
     </div>
   </div>
   <div class="entourage-paper">
@@ -73,14 +88,16 @@
       <p class="entourage-monogram" aria-hidden="true">A <span>&amp;</span> D</p>
       <p class="entourage-kicker">With love and gratitude</p>
       <h3>Our Wedding Entourage</h3>
+      <p>Together with our loved ones</p>
+      <p>The cherished people standing by our side</p>
       <p>In the company of those closest to our hearts</p>
     </div>
 
     <section class="entourage-group">
       <h4>Our Parents</h4>
       <div class="entourage-columns">
-        <div><h5>Parents of the Groom</h5><ul><li>Rodelio E. Salas (+)</li><li>Emma D. Salas</li></ul></div>
-        <div><h5>Parents of the Bride</h5><ul><li>Danilo N. Cruz</li><li>Ma. Elena P. Cruz</li></ul></div>
+        <div><h5>Parents of the Groom</h5><ul><li>Mr. Rodelio E. Salas (+)</li><li>Mrs. Emma D. Salas</li></ul></div>
+        <div><h5>Parents of the Bride</h5><ul><li>Mr. Danilo N. Cruz</li><li>Mrs. Ma. Elena P. Cruz</li></ul></div>
       </div>
     </section>
 
@@ -89,10 +106,10 @@
       <p class="entourage-note">With gratitude for their guidance and blessing</p>
       <div class="entourage-columns">
         <div><h5>Ninong</h5><ul>
-          <li>Rodrigo Cruz</li><li>Engr. Feliciano Cruz Jr.</li><li>Jesus Buensuceso</li><li>Engr. Anthony Manalang</li><li>Jun Alvarado</li><li>Jassond Amurao</li><li>Richard Sahagun</li><li>Joseph Romiral</li><li>Billy Bolabos</li><li>Leynard Dionisio</li><li>Victor Domingo</li><li>Desi Rex Nadonga</li><li>Mark Joseph Violago</li><li>Gabriel Ricxie Dela Cruz</li><li>Sherwin Ramos</li><li>Francisco Crisostomo</li><li>Enrique Cruz</li><li>Mohd Zuhair</li>
+          <li>Mr. Rodrigo Cruz</li><li>Engr. Feliciano Cruz Jr.</li><li>Mr. Jesus Buensuceso</li><li>Engr. Anthony Manalang</li><li>Mr. Jun Alvarado</li><li>Mr. Jassond Amurao</li><li>Mr. Richard Sahagun</li><li>Mr. Joseph Romiral</li><li>Mr. Billy Bolabos</li><li>Mr. Leynard Dionisio</li><li>Mr. Victor Domingo</li><li>Mr. Desi Rex Nadonga</li><li>Mr. Mark Joseph Violago</li><li>Mr. Gabriel Ricxie Dela Cruz</li><li>Mr. Sherwin Ramos</li><li>Mr. Francisco Crisostomo</li><li>Mr. Enrique Cruz</li><li>Mr. Mohd Zuhair</li>
         </ul></div>
         <div><h5>Ninang</h5><ul>
-          <li>Prescila Cruz</li><li>Epifania Cruz</li><li>Evelyn Buensuceso</li><li>Marisol Manalang</li><li>Cecille Alvarado</li><li>Gemma Amurao</li><li>Leny Santos</li><li>Ms. Precilia Perez</li><li>Gigi Estrada</li><li>Ditas Cruz</li><li>Elizabeth Raymundo</li><li>Gemma Sulapas</li><li>Ms. Editha Moraga</li><li>Christine Dela Cruz</li><li>Chona Dela Cruz</li><li>Lorenciana Aguinaldo</li><li>Elizabeth Cruz</li>
+          <li>Mrs. Prescila Cruz</li><li>Mrs. Epifania Cruz</li><li>Mrs. Evelyn Buensuceso</li><li>Mrs. Marisol Manalang</li><li>Mrs. Cecille Alvarado</li><li>Mrs. Gemma Amurao</li><li>Mrs. Leny Santos</li><li>Ms. Precilia Perez</li><li>Mrs. Gigi Estrada</li><li>Mrs. Ditas Cruz</li><li>Mrs. Elizabeth Raymundo</li><li>Mrs. Gemma Sulapas</li><li>Ms. Editha Moraga</li><li>Mrs. Christine Dela Cruz</li><li>Mrs. Chona Dela Cruz</li><li>Mrs. Lorenciana Aguinaldo</li><li>Mrs. Elizabeth Cruz</li>
         </ul></div>
       </div>
     </section>
@@ -100,26 +117,26 @@
     <section class="entourage-group">
       <h4>The Wedding Party</h4>
       <div class="entourage-columns">
-        <div><h5>Best Man</h5><ul><li>Julce Oribiana</li></ul></div>
-        <div><h5>Maid of Honor</h5><ul><li>Aira Fulgencio</li></ul></div>
-        <div><h5>Groomsmen</h5><ul><li>Deeni Adam Cruz</li><li>Ian Peter Salas</li><li>Steven Salas</li><li>Bon Jovi Salas</li><li>William Calingacion</li><li>Mark Quintero</li><li>Jaeson Ronald Felismino</li></ul></div>
-        <div><h5>Bridesmaids</h5><ul><li>Nadine Angela Buensuceso</li><li>Jeannie Soriano</li><li>Clarissa Mae Salas</li><li>Shiela Fuerte</li><li>Earl James Travilla</li><li>Kristein Faith Gonzales</li><li>Charmaign Mirabueno</li></ul></div>
+        <div><h5>Best Man</h5><ul><li>Mr. Julce Oribiana</li></ul></div>
+        <div><h5>Maid of Honor</h5><ul><li>Ms. Aira Fulgencio</li></ul></div>
+        <div><h5>Groomsmen</h5><ul><li>Mr. Deeni Adam Cruz</li><li>Mr. Ian Peter Salas</li><li>Mr. Steven Salas</li><li>Mr. Bon Jovi Salas</li><li>Mr. William Calingacion</li><li>Mr. Mark Quintero</li><li>Mr. Jaeson Ronald Felismino</li></ul></div>
+        <div><h5>Bridesmaids</h5><ul><li>Ms. Nadine Angela Buensuceso</li><li>Ms. Jeannie Soriano</li><li>Ms. Clarissa Mae Salas</li><li>Ms. Shiela Fuerte</li><li>Mr. Earl James Travilla</li><li>Ms. Kristein Faith Gonzales</li><li>Ms. Charmaign Mirabueno</li></ul></div>
       </div>
     </section>
 
     <section class="entourage-group">
       <h4>Secondary Sponsors</h4>
       <div class="entourage-ceremony">
-        <div><h5>Candle</h5><ul><li>Rodelio Junboy Salas</li><li>Jinky Anne Salas</li></ul></div>
-        <div><h5>Veil</h5><ul><li>Engr. Drew Aldain Cruz</li><li>Anne Janelle Torres</li></ul></div>
-        <div><h5>Cord</h5><ul><li>Mark Alegre</li><li>Marriane Serrano</li></ul></div>
+        <div><h5>Candle</h5><ul><li>Mr. Rodelio Junboy Salas</li><li>Ms. Jinky Anne Salas</li></ul></div>
+        <div><h5>Veil</h5><ul><li>Engr. Drew Aldain Cruz</li><li>Ms. Anne Janelle Torres</li></ul></div>
+        <div><h5>Cord</h5><ul><li>Mr. Mark Alegre</li><li>Ms. Marriane Serrano</li></ul></div>
       </div>
     </section>
 
     <section class="entourage-group">
       <h4>Our Little Entourage</h4>
       <div class="entourage-ceremony entourage-bearers">
-        <div><h5>Little Bride</h5><ul><li>Ellise Dominique Buensuceso</li></ul></div>
+        <div><h5>Little Bride</h5><ul><li>Ms. Ellise Dominique Buensuceso</li></ul></div>
         <div><h5>Ring Bearer</h5><ul><li>Liam Drei Salas</li></ul></div>
         <div><h5>Bible Bearer</h5><ul><li>Lukas Elezier Pe</li></ul></div>
         <div><h5>Coin Bearer</h5><ul><li>Jace Lancio Valeriano</li></ul></div>
@@ -129,16 +146,44 @@
         <div><h5>Flower Girl Partners</h5><ul><li>Robert Alonso Jiao</li><li>Luis Rafael Rebosura</li><li>Vito Perez</li><li>Pierre Luis Perez</li></ul></div>
       </div>
     </section>
-    <p class="entourage-closing">Axl <span>&amp;</span> Danielle</p>
+    <p class="entourage-closing">Axl <span>&amp;</span> Dhey</p>
     <p class="entourage-date">February 21, 2027</p>
   </div>
 </section>
-<section id="gallery" class="page"><div class="section-hero" style="background: url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=1200&q=80') no-repeat center center/cover;"><div class="section-hero-overlay"><h2>Our Moments</h2></div></div><div class="content-card"><div class="gallery-grid"><div class="gallery-item"><img class="gallery-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Wedding 1"></div><div class="gallery-item"><img class="gallery-img" src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=600&q=80" alt="Wedding 2"></div><div class="gallery-item"><img class="gallery-img" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Wedding 3"></div><div class="gallery-item"><img class="gallery-img" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt="Wedding 4"></div><div class="gallery-item"><img class="gallery-img" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&q=80" alt="Wedding 5"></div><div class="gallery-item"><img class="gallery-img" src="https://images.unsplash.com/photo-1606800052052-a08af0141891?w=600&q=80" alt="Wedding 6"></div></div></div></section>
+<section id="gallery" class="page">
+  <div class="section-hero"><div class="section-hero-overlay"><h2>Our Moments</h2></div></div>
+  <div class="content-card"><div class="gallery-grid">
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5416.jpg" alt="Axl and Dhey holding hands in the city" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5466.jpg" alt="Axl and Dhey posing playfully by the street" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5492.jpg" alt="Axl and Dhey walking hand in hand" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5542.jpg" alt="Axl and Dhey celebrating on a bridge" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5663.jpg" alt="Axl and Dhey by an old building" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_6360.jpg" alt="Axl and Dhey posing playfully in Binondo" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_6221.jpg" alt="Axl and Dhey walking through a market" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_6201.jpg" alt="Axl and Dhey holding hands in a market street" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5745.jpg" alt="Axl and Dhey smiling at each other" loading="lazy"></div>
+    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5714.jpg" alt="Axl and Dhey holding hands by a street mirror" loading="lazy"></div>
+  </div></div>
+</section>
 <section id="event" class="page">
-  <div class="section-hero" style="background: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1200&q=80') no-repeat center center/cover;"><div class="section-hero-overlay"><h2>Ceremony &amp; Reception</h2></div></div>
+  <div class="section-hero"><div class="section-hero-overlay"><h2>Ceremony &amp; Reception</h2></div></div>
   <div class="content-card">
-    <div class="grid-container"><div class="grid-section"><h3>The Ceremony</h3><p><strong>Time:</strong> 4:00 PM</p><p><strong>Location:</strong> Barasoain Church (Our Lady of Mount Carmel Parish)</p><p class="sub-detail">Barasoain Church (Our Lady of Mount Carmel Parish)</p></div><div class="grid-section"><h3>The Reception</h3><p><strong>Time:</strong> 6:00 PM</p><p><strong>Location:</strong> Barasoain Church (Our Lady of Mount Carmel Parish)</p><p class="sub-detail">Barasoain Church (Our Lady of Mount Carmel Parish)</p></div></div>
-    <div class="map-embed"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3856.6248390618894!2d120.80998407574441!3d14.846298971012821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x339653d3b4fa629f%3A0xc215f5a8ba616abc!2sBarasoain%20Church%20(Our%20Lady%20of%20Mount%20Carmel%20Parish)!5e0!3m2!1sen!2ssg!4v1791301981575!5m2!1sen!2ssg" width="100%" height="450" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class=map-btn href="https://www.google.com/maps/dir/?api=1&amp;destination=Barasoain+Church+(Our+Lady+of+Mount+Carmel+Parish)" target=_blank>Get Directions</a></div>
+    <div class="grid-container">
+      <section class="grid-section venue-card">
+        <h3>The Ceremony</h3>
+        <p><strong>Time:</strong> 3:00 PM</p>
+        <p><strong>Location:</strong> Barasoain Church (Our Lady of Mount Carmel Parish)</p>
+        <img class="venue-photo" src="assets/Barasoain_Church_2023.jpg" alt="Barasoain Church" loading="lazy">
+        <a class="venue-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Barasoain+Church+(Our+Lady+of+Mount+Carmel+Parish)" target="_blank" rel="noopener noreferrer">Ceremony directions</a>
+      </section>
+      <section class="grid-section venue-card">
+        <h3>The Reception</h3>
+        <p><strong>Time:</strong> After the ceremony</p>
+        <p><strong>Location:</strong> San Pablo MPC Pavillion, San Pablo Bonifacio Street, Malolos Bulacan</p>
+        <img class="venue-photo" src="assets/reception.jpg" alt="San Pablo MPC Pavillion" loading="lazy">
+        <a class="venue-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=San+Pablo+MPC+Pavillion%2C+San+Pablo+Bonifacio+Street%2C+Malolos+Bulacan" target="_blank" rel="noopener noreferrer">Reception directions</a>
+      </section>
+    </div>
     <section class="event-details" aria-labelledby="attire-title">
       <p class="event-details-kicker">A note for our guests</p>
       <h3 id="attire-title">The Attire Guide</h3>
@@ -164,7 +209,7 @@
   </div>
 </section>
 <section id="rsvp" class="page">
-  <div class="section-hero" style="background: url('https://images.unsplash.com/photo-1606800052052-a08af0141891?w=1200&q=80') no-repeat center center/cover;"><div class="section-hero-overlay"><h2>Kindly Reply</h2></div></div>
+  <div class="section-hero"><div class="section-hero-overlay"><h2>Kindly Reply</h2></div></div>
   <div class="content-card compact-card">
     <p class="deadline">Please respond by January 21, 2027</p>
     <form id="weddingRsvpForm" action="https://script.google.com/macros/s/AKfycbw4wzcKr-P_ougWSlXScfkfWNS3wzOhxyF5IAWPMKbFQawYZInGM_VEu-nuTAf61IZL/exec" method="post" target="rsvp-response-frame">
@@ -188,14 +233,20 @@
       <p id="rsvp-status" class="rsvp-confirmation-note" role="status" aria-live="polite"></p>
       <button type="button" id="submit-another-btn" class="submit-another-btn">Submit Another Response</button>
     </div>
+    <section class="rsvp-alternative" aria-labelledby="rsvp-alternative-title">
+      <h3 id="rsvp-alternative-title">Prefer to reply personally?</h3>
+      <p>Kindly confirm your attendance and reserve your seat by texting or messaging us on Messenger:</p>
+      <p><strong>Dhey</strong> &mdash; <a href="tel:09239196442">0923 919 6442</a><br><strong>Axl</strong> &mdash; <a href="tel:09627585692">0962 758 5692</a></p>
+    </section>
   </div>
 </section>
 <script>
-function navigate(t){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active-page')});var el=document.getElementById(t);if(el)el.classList.add('active-page');window.scrollTo({top:0,behavior:'smooth'})}
+var cardNavigationTimer;
+function navigate(t){clearTimeout(cardNavigationTimer);document.querySelectorAll('.luxury-square.is-wobbling').forEach(function(s){s.classList.remove('is-wobbling')});document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active-page')});var el=document.getElementById(t);if(el)el.classList.add('active-page');window.scrollTo({top:0,behavior:'smooth'})}
 var es=document.getElementById('entranceScreen');
 try{if(sessionStorage.getItem('e')==='1'){es.style.display='none'}}catch(err){}
 document.getElementById('enterBtn').addEventListener('click',function(){try{sessionStorage.setItem('e','1')}catch(err){}try{document.getElementById('bgMusic').play()}catch(e){}es.style.display='none'});
-document.querySelectorAll('.luxury-square').forEach(function(sq){sq.addEventListener('click',function(e){if(!this.classList.contains('sq-revealed')){document.querySelectorAll('.luxury-square').forEach(function(s){s.classList.remove('sq-revealed')});this.classList.add('sq-revealed');return}this.classList.remove('sq-revealed');navigate(this.dataset.target)})});
+document.querySelectorAll('.luxury-square').forEach(function(sq){sq.addEventListener('click',function(){var target=this.dataset.target;clearTimeout(cardNavigationTimer);document.querySelectorAll('.luxury-square.is-wobbling').forEach(function(s){s.classList.remove('is-wobbling')});if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){navigate(target);return}this.classList.add('is-wobbling');cardNavigationTimer=setTimeout(function(){navigate(target)},450)})});
 var mt=document.getElementById('musicToggle'),mi=document.getElementById('musicIcon'),mp=false,bm=document.getElementById('bgMusic');
 if(mt){mt.addEventListener('click',function(e){e.stopPropagation();if(mp){bm.pause();mp=false;mt.classList.remove('playing');mi.innerHTML='\u266A'}else{try{bm.play().then(function(){mp=true;mt.classList.add('playing');mi.innerHTML='\u266B'}).catch(function(){})}catch(e){}}})}
 var mt2=document.getElementById('menuToggle'),mm=document.getElementById('mobileMenu'),mo=document.getElementById('menuOverlay');
@@ -216,15 +267,25 @@ window.addEventListener('message',function(event){if(!/^https:\/\/[a-z0-9-]+\.go
 
 document.getElementById('submit-another-btn').addEventListener('click',function(){rsvpForm.reset();rsvpForm.hidden=false;document.getElementById('rsvp-confirmation-container').hidden=true;rsvpStatus.textContent='';updateAdditionalGuests()});
 updateAdditionalGuests();
-var wd=new Date('2027-02-21T16:00:00').getTime();
+var wd=new Date('2027-02-21T15:00:00').getTime();
 function uc(){var n=new Date().getTime(),d=wd-n;if(d<0){document.getElementById('countdown').innerHTML='<p style="color:#C5A880;text-align:center;padding:20px">The big day is here!</p>';return}document.getElementById('days').textContent=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('hours').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0')}
 uc();setInterval(uc,1000);
 document.querySelectorAll('.gallery-img').forEach(function(i){i.addEventListener('click',function(){window.open(this.src,'_blank')})});
-var hv=document.querySelector('.hero-video');if(hv){hv.play().catch(function(){})}
 </script>
 <footer class="site-footer">
-<p class="footer-copyright">&copy; 2026 J&amp;J Etoile. All rights reserved.</p>
-<p class="footer-credit">Digital Invitation crafted by <a href="#" target="_blank" rel="noopener noreferrer">Aetherion Web Designs</a></p>
+  <p class="footer-eyebrow">Created with love</p>
+  <p class="footer-inquiry">Planning your own celebration? Connect with us to create your bespoke digital invitation.</p>
+  <div class="footer-social-links">
+    <a class="footer-social" href="https://www.facebook.com/profile.php?id=61565655255690" target="_blank" rel="noopener noreferrer" aria-label="Visit J&amp;J Etoile on Facebook (opens in a new tab)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.098 4.388 23.092 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.696 4.533-4.696 1.312 0 2.686.236 2.686.236v2.976h-1.513c-1.49 0-1.956.93-1.956 1.885v2.26h3.328l-.532 3.49h-2.796V24C19.612 23.092 24 18.098 24 12.073z"/></svg>
+      <span>J&amp;J Etoile</span>
+    </a>
+    <a class="footer-social" href="https://www.facebook.com/profile.php?id=61597065941722" target="_blank" rel="noopener noreferrer" aria-label="Visit Aetherion Web Design on Facebook (opens in a new tab)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.098 4.388 23.092 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.696 4.533-4.696 1.312 0 2.686.236 2.686.236v2.976h-1.513c-1.49 0-1.956.93-1.956 1.885v2.26h3.328l-.532 3.49h-2.796V24C19.612 23.092 24 18.098 24 12.073z"/></svg>
+      <span>Aetherion Web Design</span>
+    </a>
+  </div>
+  <p class="footer-copyright">&copy; 2026 J&amp;J Etoile. All rights reserved.</p>
 </footer>
 </body>
 </html>
