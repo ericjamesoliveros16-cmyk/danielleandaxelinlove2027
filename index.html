@@ -15,7 +15,6 @@
 .sq-image-frame::before{top:3px;right:3px;transform:rotate(180deg)}
 .sq-image-frame::after{bottom:3px;left:3px}
 .sq-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px}
-.luxury-square[data-target="entourage"] .sq-photo{object-position:85% center}
 .luxury-square[data-target="rsvp"] .sq-photo{object-fit:contain;background:#fff}
 .luxury-square:hover .sq-image-frame{transform:translateY(-4px);box-shadow:0 12px 28px rgba(109,80,48,.25)}
 .luxury-square:focus-visible{outline:2px solid #8b6a36;outline-offset:6px}
@@ -35,9 +34,9 @@
   </div>
   <div class="entrance-card">
     <div class="entrance-portrait" role="img" aria-label="Portraits of Axl and Dhey together">
-      <img src="assets/intro-aae_5760.webp" alt="">
-      <img src="assets/intro-aae_5766.webp" alt="">
-      <img src="assets/intro-aae_5416.webp" alt="">
+      <img src="assets/intro-AAE_6134.webp" alt="">
+      <img src="assets/intro-826044be.webp" alt="">
+      <img src="assets/intro-22776794.webp" alt="">
     </div>
     <div class="entrance-content"><p class="entrance-eyebrow">Together with love</p><p class="entrance-names">Axl <span>&amp;</span> Dhey</p><div class="entrance-divider"></div><p class="entrance-subtitle">are getting married</p><button class="enter-btn" id="enterBtn">Enter</button></div>
   </div>
@@ -69,8 +68,8 @@
 </div>
 <div class="luxury-menu">
 <button type="button" class="luxury-square" data-target="story" aria-label="Click to see Our Story"><span class="sq-image-frame"><img class="sq-photo" src="assets/AAE_5856.jpg" alt=""></span><span class="sq-label">Our Story</span></button>
-<button type="button" class="luxury-square" data-target="entourage" aria-label="Click to see Entourage"><span class="sq-image-frame"><img class="sq-photo" src="assets/AAE_6221.jpg" alt=""></span><span class="sq-label">Entourage</span></button>
-<button type="button" class="luxury-square" data-target="gallery" aria-label="Click to see Gallery"><span class="sq-image-frame"><img class="sq-photo" src="assets/AAE_5416.jpg" alt=""></span><span class="sq-label">Gallery</span></button>
+<button type="button" class="luxury-square" data-target="entourage" aria-label="Click to see Entourage"><span class="sq-image-frame"><img class="sq-photo" src="assets/98070fc4-5c45-477e-b84c-2a4a394efd67.jpg" alt=""></span><span class="sq-label">Entourage</span></button>
+<button type="button" class="luxury-square" data-target="gallery" aria-label="Click to see Gallery"><span class="sq-image-frame"><img class="sq-photo" src="assets/f8a5bc96-ad89-41e8-b792-1ff771da4b4b.jpg" alt=""></span><span class="sq-label">Gallery</span></button>
 <button type="button" class="luxury-square" data-target="event" aria-label="Click to see Ceremony and Reception"><span class="sq-image-frame"><img class="sq-photo" src="assets/Barasoain_Church_2023.jpg" alt=""></span><span class="sq-label">Ceremony &amp; Reception</span></button>
 <button type="button" class="luxury-square" data-target="rsvp" aria-label="Click to see RSVP"><span class="sq-image-frame"><img class="sq-photo" src="assets/Moody-Forest-Wedding-RSVP-black-version-580x386.jpg" alt=""></span><span class="sq-label">RSVP</span></button>
 </div>
@@ -152,18 +151,42 @@
 </section>
 <section id="gallery" class="page">
   <div class="section-hero"><div class="section-hero-overlay"><h2>Our Moments</h2></div></div>
-  <div class="content-card"><div class="gallery-grid">
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5416.jpg" alt="Axl and Dhey holding hands in the city" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5466.jpg" alt="Axl and Dhey posing playfully by the street" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5492.jpg" alt="Axl and Dhey walking hand in hand" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5542.jpg" alt="Axl and Dhey celebrating on a bridge" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5663.jpg" alt="Axl and Dhey by an old building" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_6360.jpg" alt="Axl and Dhey posing playfully in Binondo" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_6221.jpg" alt="Axl and Dhey walking through a market" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_6201.jpg" alt="Axl and Dhey holding hands in a market street" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5745.jpg" alt="Axl and Dhey smiling at each other" loading="lazy"></div>
-    <div class="gallery-item"><img class="gallery-img" src="assets/AAE_5714.jpg" alt="Axl and Dhey holding hands by a street mirror" loading="lazy"></div>
-  </div></div>
+  <div class="content-card gallery-card">
+    <div class="gallery-heading">
+      <p class="gallery-eyebrow">A collection of moments</p>
+      <h3>Our memories, together</h3>
+      <p>Tap a photo to see it full size</p>
+      <button type="button" class="gallery-toggle" id="galleryToggle" hidden>Pause slideshow</button>
+    </div>
+    <div class="gallery-slides" id="gallerySlides">
+      <div class="gallery-row gallery-row--right">
+        <div class="gallery-track"><div class="gallery-group">
+          <a class="gallery-item" href="assets/AAE_5416.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5416.jpg" alt="Axl and Dhey holding hands in the city" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_5466.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5466.jpg" alt="Axl and Dhey posing playfully by the street" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_5492.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5492.jpg" alt="Axl and Dhey walking hand in hand" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_5542.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5542.jpg" alt="Axl and Dhey celebrating on a bridge" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_5663.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5663.jpg" alt="Axl and Dhey by an old building" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_6360.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_6360.jpg" alt="Axl and Dhey posing playfully in Binondo" loading="lazy"></a>
+          <a class="gallery-item" href="assets/ae1ae3c7-ed4c-4c65-81da-02664fd8f4d7 (1).jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/ae1ae3c7-ed4c-4c65-81da-02664fd8f4d7 (1).jpg" alt="Axl and Dhey smiling together beneath red lanterns" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_6201.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_6201.jpg" alt="Axl and Dhey holding hands in a market street" loading="lazy"></a>
+          <a class="gallery-item" href="assets/AAE_5745.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5745.jpg" alt="Axl and Dhey smiling at each other" loading="lazy"></a>
+        </div></div>
+      </div>
+      <div class="gallery-row gallery-row--left">
+        <div class="gallery-track"><div class="gallery-group">
+          <a class="gallery-item" href="assets/AAE_5714.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/AAE_5714.jpg" alt="Axl and Dhey holding hands by a street mirror" loading="lazy"></a>
+          <a class="gallery-item" href="assets/cff469d3-0410-4b0f-a1b8-dfc9c6b21582.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/cff469d3-0410-4b0f-a1b8-dfc9c6b21582.jpg" alt="Axl and Dhey embracing by the water" loading="lazy"></a>
+          <a class="gallery-item" href="assets/d766ea76-3ff5-4ef3-9d9e-71609546622b.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/d766ea76-3ff5-4ef3-9d9e-71609546622b.jpg" alt="Axl and Dhey in silhouette" loading="lazy"></a>
+          <a class="gallery-item" href="assets/e8e99da0-3066-4453-b775-55a67806cf3c.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img gallery-img--contain" src="assets/e8e99da0-3066-4453-b775-55a67806cf3c.jpg" alt="Axl and Dhey smiling at each other across a street in Binondo" loading="lazy"></a>
+          <a class="gallery-item" href="assets/f433bb16-6808-4dac-8768-20051719e42b.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/f433bb16-6808-4dac-8768-20051719e42b.jpg" alt="Axl and Dhey enjoying street food together" loading="lazy"></a>
+          <a class="gallery-item" href="assets/22776794-7f05-499b-8e48-18da3022fe3a.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/22776794-7f05-499b-8e48-18da3022fe3a.jpg" alt="Axl and Dhey embracing and smiling at each other" loading="lazy"></a>
+          <a class="gallery-item" href="assets/98070fc4-5c45-477e-b84c-2a4a394efd67.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/98070fc4-5c45-477e-b84c-2a4a394efd67.jpg" alt="Axl and Dhey high-fiving on a bridge" loading="lazy"></a>
+          <a class="gallery-item" href="assets/420a877f-2533-4242-932b-7a0006bac177.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/420a877f-2533-4242-932b-7a0006bac177.jpg" alt="Axl and Dhey laughing together on a bridge" loading="lazy"></a>
+          <a class="gallery-item" href="assets/178e4d67-f1b6-4574-8fa0-953be5d34be4.jpg" target="_blank" rel="noopener noreferrer"><img class="gallery-img" src="assets/178e4d67-f1b6-4574-8fa0-953be5d34be4.jpg" alt="Axl kissing Dhey on the forehead in the city" loading="lazy"></a>
+        </div></div>
+      </div>
+    </div>
+  </div>
 </section>
 <section id="event" class="page">
   <div class="section-hero"><div class="section-hero-overlay"><h2>Ceremony &amp; Reception</h2></div></div>
@@ -245,7 +268,22 @@ var cardNavigationTimer;
 function navigate(t){clearTimeout(cardNavigationTimer);document.querySelectorAll('.luxury-square.is-wobbling').forEach(function(s){s.classList.remove('is-wobbling')});document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active-page')});var el=document.getElementById(t);if(el)el.classList.add('active-page');window.scrollTo(0,0)}
 var es=document.getElementById('entranceScreen');
 try{if(sessionStorage.getItem('e')==='1'){es.style.display='none'}}catch(err){}
-document.getElementById('enterBtn').addEventListener('click',function(){try{sessionStorage.setItem('e','1')}catch(err){}try{document.getElementById('bgMusic').play()}catch(e){}es.style.display='none'});
+var entranceExitTimer;
+function finishEntrance(event){
+  if(event&&(event.target!==es||event.propertyName!=='opacity'))return;
+  clearTimeout(entranceExitTimer);
+  es.removeEventListener('transitionend',finishEntrance);
+  es.style.display='none';
+}
+document.getElementById('enterBtn').addEventListener('click',function(){
+  this.disabled=true;
+  try{sessionStorage.setItem('e','1')}catch(err){}
+  try{document.getElementById('bgMusic').play()}catch(e){}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishEntrance();return}
+  es.addEventListener('transitionend',finishEntrance);
+  entranceExitTimer=setTimeout(finishEntrance,1500);
+  es.classList.add('hidden');
+});
 document.querySelectorAll('.luxury-square').forEach(function(sq){sq.addEventListener('click',function(){var target=this.dataset.target;clearTimeout(cardNavigationTimer);document.querySelectorAll('.luxury-square.is-wobbling').forEach(function(s){s.classList.remove('is-wobbling')});if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){navigate(target);return}this.classList.add('is-wobbling');cardNavigationTimer=setTimeout(function(){navigate(target)},450)})});
 var mt=document.getElementById('musicToggle'),mi=document.getElementById('musicIcon'),mp=false,bm=document.getElementById('bgMusic');
 if(mt){mt.addEventListener('click',function(e){e.stopPropagation();if(mp){bm.pause();mp=false;mt.classList.remove('playing');mi.innerHTML='\u266A'}else{try{bm.play().then(function(){mp=true;mt.classList.add('playing');mi.innerHTML='\u266B'}).catch(function(){})}catch(e){}}})}
@@ -270,7 +308,26 @@ updateAdditionalGuests();
 var wd=new Date('2027-02-21T15:00:00').getTime();
 function uc(){var n=new Date().getTime(),d=wd-n;if(d<0){document.getElementById('countdown').innerHTML='<p style="color:#C5A880;text-align:center;padding:20px">The big day is here!</p>';return}document.getElementById('days').textContent=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('hours').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0')}
 uc();setInterval(uc,1000);
-document.querySelectorAll('.gallery-img').forEach(function(i){i.addEventListener('click',function(){window.open(this.src,'_blank')})});
+var gallerySlides=document.getElementById('gallerySlides'),galleryToggle=document.getElementById('galleryToggle');
+document.querySelectorAll('.gallery-track').forEach(function(track){var group=track.querySelector('.gallery-group'),row=track.parentElement,copy=group.cloneNode(true);copy.classList.add('gallery-copy');copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(function(link){link.tabIndex=-1});track.appendChild(copy);track.classList.add('is-animated');row.classList.add('is-animated');group.addEventListener('focusin',function(event){if(event.target.matches(':focus-visible'))row.classList.add('is-browsing')});row.addEventListener('focusout',function(event){if(!row.contains(event.relatedTarget)){row.classList.remove('is-browsing');if(!gallerySlides.classList.contains('is-paused')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)row.scrollLeft=0}})});
+galleryToggle.hidden=false;
+galleryToggle.addEventListener('click',function(){
+  var paused=gallerySlides.classList.contains('is-paused');
+  if(paused){
+    gallerySlides.querySelectorAll('.gallery-row').forEach(function(row){
+      if(!row.scrollLeft)return;
+      var track=row.querySelector('.gallery-track'),animation=track.getAnimations()[0];
+      if(!animation)return;
+      var duration=animation.effect.getTiming().duration,groupWidth=track.querySelector('.gallery-group').getBoundingClientRect().width;
+      // Transfer the manual scroll position into the looping animation.
+      var offset=row.scrollLeft/groupWidth*duration*(row.classList.contains('gallery-row--right')?-1:1);
+      animation.currentTime=((animation.currentTime+offset)%duration+duration)%duration;
+      row.scrollLeft=0;
+    });
+  }
+  gallerySlides.classList.toggle('is-paused',!paused);
+  galleryToggle.textContent=paused?'Pause slideshow':'Play slideshow';
+});
 </script>
 <footer class="site-footer">
   <p class="footer-eyebrow">Created with love</p>
