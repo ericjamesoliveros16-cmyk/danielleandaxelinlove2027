@@ -242,7 +242,7 @@
 </section>
 <script>
 var cardNavigationTimer;
-function navigate(t){clearTimeout(cardNavigationTimer);document.querySelectorAll('.luxury-square.is-wobbling').forEach(function(s){s.classList.remove('is-wobbling')});document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active-page')});var el=document.getElementById(t);if(el)el.classList.add('active-page');window.scrollTo({top:0,behavior:'smooth'})}
+function navigate(t){clearTimeout(cardNavigationTimer);document.querySelectorAll('.luxury-square.is-wobbling').forEach(function(s){s.classList.remove('is-wobbling')});document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active-page')});var el=document.getElementById(t);if(el)el.classList.add('active-page');window.scrollTo(0,0)}
 var es=document.getElementById('entranceScreen');
 try{if(sessionStorage.getItem('e')==='1'){es.style.display='none'}}catch(err){}
 document.getElementById('enterBtn').addEventListener('click',function(){try{sessionStorage.setItem('e','1')}catch(err){}try{document.getElementById('bgMusic').play()}catch(e){}es.style.display='none'});
