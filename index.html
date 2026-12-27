@@ -313,19 +313,27 @@ document.querySelectorAll('.gallery-track').forEach(function(track){var group=tr
 galleryToggle.hidden=false;
 galleryToggle.addEventListener('click',function(){
   var paused=gallerySlides.classList.contains('is-paused');
-  if(paused){
-    gallerySlides.querySelectorAll('.gallery-row').forEach(function(row){
-      if(!row.scrollLeft)return;
-      var track=row.querySelector('.gallery-track'),animation=track.getAnimations()[0];
-      if(!animation)return;
-      var duration=animation.effect.getTiming().duration,groupWidth=track.querySelector('.gallery-group').getBoundingClientRect().width;
-      // Transfer the manual scroll position into the looping animation.
-      var offset=row.scrollLeft/groupWidth*duration*(row.classList.contains('gallery-row--right')?-1:1);
-      animation.currentTime=((animation.currentTime+offset)%duration+duration)%duration;
-      row.scrollLeft=0;
-    });
-  }
+  var rows=Array.from(gallerySlides.querySelectorAll('.gallery-row'));
+  var positions=rows.map(function(row){
+    if(paused||row.classList.contains('is-browsing'))return row.scrollLeft;
+    var group=row.querySelector('.gallery-group'),width=group.getBoundingClientRect().width;
+    var offset=row.getBoundingClientRect().left-group.getBoundingClientRect().left;
+    var position=((offset%width)+width)%width;
+    // At the loop seam, keep whichever end occupies most of the viewport.
+    return width-position<row.clientWidth/2?0:position;
+  });
   gallerySlides.classList.toggle('is-paused',!paused);
+  rows.forEach(function(row,index){
+    if(!paused){row.scrollLeft=positions[index];return}
+    if(row.classList.contains('is-browsing'))return;
+    var track=row.querySelector('.gallery-track'),animation=track.getAnimations()[0];
+    if(!animation)return;
+    var duration=animation.effect.getTiming().duration,width=track.querySelector('.gallery-group').getBoundingClientRect().width;
+    // Continue the loop from the photo reached while browsing.
+    var progress=positions[index]/width;
+    animation.currentTime=(row.classList.contains('gallery-row--right')?1-progress:progress)*duration;
+    row.scrollLeft=0;
+  });
   galleryToggle.textContent=paused?'Pause slideshow':'Play slideshow';
 });
 </script>
